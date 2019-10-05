@@ -1,0 +1,14 @@
+* **Delegates** - _The pieces_
+* A _class_ with a _delegate_ 'method' - (ex: public delegate void MovieFinishedHandler(); in MoviePlayer.cs)
+-_not really a method, as it only HOLDS 'delegate-identical' methods_
+* An _event_ field that holds the delegate, making it subscribable. - (ex: public event MovieFinishedHandler MovieFinished; in MoviePlayer.cs)
+* A _method which fires the event_'s subscribers (subscribers will be discussed later) Ex:
+- public void PlayMovie()
+- { ... //other code
+-   MovieFinished();
+- }
+* An _object_ of the class with the delegate, event, and firing method (ex: var moviePlayer = new MoviePlayer { CurrentMovie = movie }; in Program.cs)
+* A _'delegate-identical' method_ (return type and parameters are the same) (ex: static void PrintMovieOver() in Program.cs)
+* An _event handler_ (used to assign a 'delegate-identical' method to the delegate) (ex: MoviePlayer.MovieFinishedHandler handler = PrintMovieOver;)
+* A _subscription_ of the event handler to the event (ex: moviePlayer.MovieFinished += handler;)
+* A _method call_ of the event-firing method (ex: moviePlayer.PlayMovie(); in Program.cs)
