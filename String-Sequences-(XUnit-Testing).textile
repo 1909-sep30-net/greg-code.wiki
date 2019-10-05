@@ -1,7 +1,7 @@
 XUnit Testing - The Pieces
-* A method or short _section of code to test_ (ex: public void Add(string item) in StringSequence.cs)
-* A _test method_ whose name reflects the test to be performed (ex: public void AddShouldAdd(string item) in StringSequenceTests.cs)
-* An _attribute_ - either [Fact] or [Theory] - which determines the kind of test to perform. SEE BELOW for a definition of each
+* A method or short **section of code to test** (ex: public void Add(string item) in StringSequence.cs)
+* A **test method** whose name reflects the test to be performed (ex: public void AddShouldAdd(string item) in StringSequenceTests.cs)
+* An **attribute** - either [Fact] or [Theory] - which determines the kind of test to perform. SEE BELOW for a definition of each
 * An **arrange** section of code when is necessary preparation to test behavior (ex: var seq = new StringSequence();)
 * An **act** section of code which actually tests the behavior (ex: seq.Add(item);)
 * An **assert** section of code with uses the Xunit.Assert._() method to check that the behavior was expected, and passes or fails the test accordingly.
