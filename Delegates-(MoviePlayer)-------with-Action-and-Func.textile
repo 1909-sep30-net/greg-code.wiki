@@ -1,0 +1,18 @@
+* **Action-Delegates** - _The pieces_
+* A **class** with NO delegate type
+- **action** will take the place of the delegate, kind of like an anonymous delegate
+* An **event** field that holds an **Action** , making it subscribable. - (ex: public event Action \<string\> MovieFinished; in MoviePlayer.cs) 
+-_void the \'s_
+* A **method which fires the event**'s subscribers (subscribers will be discussed later) Ex:
+- public void PlayMovie()
+- { ... //other code
+-   MovieFinished?.Invoke(CurrentMovie); // _note that CurrentMovie is a string, which Action<string> needs._
+- }
+* An **object** of the class with the action-event and event-firing method (ex: var moviePlayer = new MoviePlayer { CurrentMovie = movie }; in Program.cs)
+* A **'action-identical' method** (actions have no return type and parameters are expressed in Action<**parameters**>) (ex: static void PrintWhichMovieOver(string name) in Program.cs)
+* A **subscription** of the 'action-identical' method to the action-event (ex:  moviePlayer.MovieFinished += PrintWhichMovieOver;)
+* A **method call** of the event-firing method (ex: moviePlayer.PlayMovie(); in Program.cs)
+
+***
+-**Action< _parameters_ >** is like a shortcut for **public delegate void delegateName(_parameters_)**
+-**Func< _parameters, return-parameter_ >** is like a shortcut for **public delegate _return-parameter_ delegateName(_parameters_)**
