@@ -10,12 +10,12 @@ XUnit Testing - The Pieces
 
 ***
 * [Fact] - The Test method has no parameters, and all needed data to run the test exists in the test method body. 
-*    ex: public void AddShouldAddInConsistentOrder()
-*    seq declared in arrange
-*    "abc" added in act
-*    Assert.Equal(expected: "abc", actual: seq[0]);
+-    ex: public void AddShouldAddInConsistentOrder()
+-   seq declared in arrange
+-    "abc" added in act
+-    Assert.Equal(expected: "abc", actual: seq[0]);
 * [Theory] - The Test method has a parameter, and a list of different possible inputs for that parameter cycle through, running the test method multiple, separate times.
-*    ex: public void AddShouldAdd(string item)
-*    seq declared in arrange
-*    item is a parameter whose value comes from the [InlineData] list above the method
-*    Assert.Equal(expected: item, actual: seq[0]);
+-    ex: public void AddShouldAdd(string item)
+-    seq declared in arrange
+-    item is a parameter whose value comes from the [InlineData] list above the method
+-    Assert.Equal(expected: item, actual: seq[0]);
